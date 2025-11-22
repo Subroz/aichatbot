@@ -1,0 +1,24 @@
+[Unit]
+Description=Telegram AI Bot with AgentRouter
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_USERNAME
+Group=YOUR_USERNAME
+WorkingDirectory=/path/to/telegram-bot
+ExecStart=/usr/bin/python3 telegram_bot.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/telegram-bot/bot.log
+StandardError=append:/var/log/telegram-bot/error.log
+
+# Environment variables (alternative to .env file)
+# Environment="API_ID=your_api_id"
+# Environment="API_HASH=your_api_hash"
+# Environment="BOT_TOKEN=your_token"
+# Environment="OWNER_ID=your_id"
+# Environment="AGENTROUTER_API_KEY=sk-your-key"
+
+[Install]
+WantedBy=multi-user.target
